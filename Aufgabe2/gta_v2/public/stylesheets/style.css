@@ -211,6 +211,10 @@ input:user-valid {
     height: auto;
 }
 
+#map {
+    height: 500px;
+}
+
 .discovery__map span {
     color: var(--gray-color);
 }
