@@ -11,7 +11,7 @@ console.log("The geoTagging script is going to start...");
 
 // Here the API used for geolocations is selected
 // The following declaration is a 'mockup' that always works and returns a fixed position.
-const GEOLOCATION_API = {
+let GEOLOCATION_API = {
     getCurrentPosition(onsuccess) {
         onsuccess({
             "coords": {
@@ -139,9 +139,29 @@ class MapManager {
  * A function to retrieve the current location and update the page.
  * It is called once the page has been fully loaded.
  */
-// ... your code here ...
+function updateLocation() {
+    LocationHelper.findLocation((helper) => {
+        const lat = helper.latitude;
+        const lon = helper.longitude;
+
+        // Teilaufgabe 1: beide Formulare befüllen
+        document.getElementById("tag-latitude").value = lat;
+        document.getElementById("tag-longitude").value = lon;
+        document.getElementById("dis-latitude").value = lat;
+        document.getElementById("dis-longitude").value = lon;
+
+        // Teilaufgabe 2: Platzhalter (img + span) entfernen, dann Karte zeichnen
+        const img = document.getElementById("mapView");
+        img.nextElementSibling.remove();
+        img.remove();
+
+        const mapManager = new MapManager();
+        mapManager.initMap(lat, lon);
+        mapManager.updateMarkers(lat, lon);
+    });
+}
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
-    alert("Please change the script 'geotagging.js'");
+    updateLocation();
 });
